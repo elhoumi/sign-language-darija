@@ -1,0 +1,102 @@
+true_label,true_folder,file,pred_label,confidence
+alhamdoli lah,Alhamdoli Lah,0.npy,salam,0.7070251107215881
+alhamdoli lah,Alhamdoli Lah,10.npy,mzyan,0.4815020263195038
+alhamdoli lah,Alhamdoli Lah,13.npy,mzyan,0.3459223210811615
+alhamdoli lah,Alhamdoli Lah,14.npy,mzyan,0.33587804436683655
+alhamdoli lah,Alhamdoli Lah,15.npy,shukran,0.48026520013809204
+alhamdoli lah,Alhamdoli Lah,26.npy,zwiin,0.9427009224891663
+alhamdoli lah,Alhamdoli Lah,27.npy,zwiin,0.9873110055923462
+alhamdoli lah,Alhamdoli Lah,28.npy,salam,0.8278802633285522
+alhamdoli lah,Alhamdoli Lah,7.npy,mzyan,0.3579799234867096
+alhamdoli lah,Alhamdoli Lah,9.npy,kidayre,0.4806516170501709
+ch7al f sa3a,Ch7al f Sa3a,0.npy,mzyan,0.3944714069366455
+ch7al f sa3a,Ch7al f Sa3a,10.npy,fin sakn,0.47707676887512207
+ch7al f sa3a,Ch7al f Sa3a,11.npy,fin sakn,0.6758910417556763
+ch7al f sa3a,Ch7al f Sa3a,12.npy,fin sakn,0.877656102180481
+ch7al f sa3a,Ch7al f Sa3a,34.npy,fina blasa,0.8665972948074341
+ch7al f sa3a,Ch7al f Sa3a,35.npy,fina blasa,0.954728901386261
+ch7al f sa3a,Ch7al f Sa3a,40.npy,fin sakn,0.7462955117225647
+ch7al f sa3a,Ch7al f Sa3a,41.npy,fin sakn,0.503643274307251
+ch7al f sa3a,Ch7al f Sa3a,42.npy,fin sakn,0.6757465600967407
+ch7al f sa3a,Ch7al f Sa3a,43.npy,fin sakn,0.5310760140419006
+ch7al f sa3a,Ch7al f Sa3a,44.npy,fin sakn,0.6380887031555176
+ch7al f sa3a,Ch7al f Sa3a,45.npy,fin sakn,0.6515311598777771
+ch7al f sa3a,Ch7al f Sa3a,46.npy,fin sakn,0.6422234773635864
+ch7al f sa3a,Ch7al f Sa3a,47.npy,fin sakn,0.7307019829750061
+ch7al f sa3a,Ch7al f Sa3a,48.npy,fin sakn,0.929071843624115
+ch7al f sa3a,Ch7al f Sa3a,49.npy,fin sakn,0.7064513564109802
+mzyan,Mzyan,0.npy,kidayre,0.5249314308166504
+mzyan,Mzyan,1.npy,kidayre,0.5344139337539673
+mzyan,Mzyan,16.npy,fina blasa,0.26967835426330566
+mzyan,Mzyan,18.npy,kidayre,0.5220961570739746
+mzyan,Mzyan,19.npy,kidayre,0.574822187423706
+mzyan,Mzyan,2.npy,kidayre,0.5880539417266846
+mzyan,Mzyan,22.npy,kidayre,0.48066627979278564
+mzyan,Mzyan,24.npy,kidayre,0.5058477520942688
+mzyan,Mzyan,25.npy,kidayre,0.5768653750419617
+mzyan,Mzyan,33.npy,kidayre,0.5190117359161377
+mzyan,Mzyan,36.npy,kidayre,0.5380975604057312
+mzyan,Mzyan,9.npy,kidayre,0.492609441280365
+t3asabt,T3asabt,0.npy,ana farhan,0.923534631729126
+t3asabt,T3asabt,11.npy,ana farhan,0.8731355667114258
+t3asabt,T3asabt,12.npy,ana farhan,0.6150535345077515
+t3asabt,T3asabt,15.npy,ana farhan,0.9373537302017212
+t3asabt,T3asabt,16.npy,fin sakn,0.333624929189682
+t3asabt,T3asabt,17.npy,fin sakn,0.6735068559646606
+t3asabt,T3asabt,18.npy,ana farhan,0.8990311622619629
+t3asabt,T3asabt,2.npy,ana farhan,0.9314543604850769
+t3asabt,T3asabt,25.npy,ana farhan,0.27425524592399597
+t3asabt,T3asabt,3.npy,ana farhan,0.9382592439651489
+t3asabt,T3asabt,33.npy,ana farhan,0.49785134196281433
+t3asabt,T3asabt,35.npy,ana farhan,0.5559626221656799
+t3asabt,T3asabt,4.npy,ana farhan,0.9318157434463501
+t3asabt,T3asabt,5.npy,ana farhan,0.9285557866096497
+t3asabt,T3asabt,6.npy,ana farhan,0.9222468733787537
+t3asabt,T3asabt,8.npy,ana farhan,0.6323063969612122
+fin sakn,fin sakn,13.npy,ch7al f sa3a,0.7510918378829956
+fin sakn,fin sakn,15.npy,ch7al f sa3a,0.6981405019760132
+fin sakn,fin sakn,16.npy,mzyan,0.5576633810997009
+fin sakn,fin sakn,19.npy,shukran,0.8525062799453735
+fin sakn,fin sakn,2.npy,ana farhan,0.7258676290512085
+fin sakn,fin sakn,45.npy,ana farhan,0.661106526851654
+fin sakn,fin sakn,46.npy,ana farhan,0.7461983561515808
+fin sakn,fin sakn,48.npy,shukran,0.41265183687210083
+fina blasa,fina blasa,14.npy,mzyan,0.28192082047462463
+fina blasa,fina blasa,15.npy,mzyan,0.6895707845687866
+fina blasa,fina blasa,16.npy,mzyan,0.4538539946079254
+fina blasa,fina blasa,19.npy,zwiin,0.7814213037490845
+fina blasa,fina blasa,21.npy,mzyan,0.5165814757347107
+fina blasa,fina blasa,22.npy,shukran,0.48755186796188354
+fina blasa,fina blasa,24.npy,ch7al f sa3a,0.4166111648082733
+fina blasa,fina blasa,3.npy,mzyan,0.4749965965747833
+fina blasa,fina blasa,4.npy,alhamdoli lah,0.5850657820701599
+khayb,khayb,0.npy,fina blasa,0.9264510273933411
+khayb,khayb,14.npy,alhamdoli lah,0.579418957233429
+khayb,khayb,15.npy,alhamdoli lah,0.5208953022956848
+khayb,khayb,16.npy,alhamdoli lah,0.5727222561836243
+khayb,khayb,17.npy,fin sakn,0.9887533187866211
+khayb,khayb,20.npy,alhamdoli lah,0.8424792289733887
+khayb,khayb,23.npy,mabrok 3lik,0.5661294460296631
+khayb,khayb,3.npy,alhamdoli lah,0.6159117817878723
+khayb,khayb,30.npy,mabrok 3lik,0.970678448677063
+khayb,khayb,31.npy,shukran,0.46154114603996277
+khayb,khayb,4.npy,alhamdoli lah,0.603663980960846
+khayb,khayb,8.npy,alhamdoli lah,0.5661302208900452
+kidayre,kidayre,13.npy,mzyan,0.48573970794677734
+kidayre,kidayre,19.npy,shukran,0.3884716331958771
+kidayre,kidayre,40.npy,shukran,0.4857840836048126
+kidayre,kidayre,41.npy,mzyan,0.6346408724784851
+mabrok 3lik,mabrok 3lik,3.npy,shukran,0.7959221005439758
+mabrok 3lik,mabrok 3lik,4.npy,shukran,0.9022409915924072
+salam,salam,0.npy,shukran,0.7244957089424133
+salam,salam,17.npy,alhamdoli lah,0.4990787208080292
+salam,salam,21.npy,mzyan,0.5235717296600342
+shukran,shukran,14.npy,fin sakn,0.3261342942714691
+shukran,shukran,28.npy,salam,0.8856278657913208
+shukran,shukran,40.npy,salam,0.7421321868896484
+shukran,shukran,44.npy,mabrok 3lik,0.8070154190063477
+shukran,shukran,45.npy,mabrok 3lik,0.85274738073349
+shukran,shukran,46.npy,mabrok 3lik,0.7247105240821838
+shukran,shukran,47.npy,mabrok 3lik,0.5082939267158508
+shukran,shukran,48.npy,mabrok 3lik,0.696578860282898
+zwiin,zwiin,49.npy,salam,0.7840949296951294
