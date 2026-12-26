@@ -1,0 +1,7 @@
+Flask>=3.0,<4
+numpy==1.26.4
+tensorflow==2.15.1
+mediapipe==0.10.14
+opencv-contrib-python==4.10.0.84
+scikit-learn==1.5.2
+matplotlib==3.9.2
