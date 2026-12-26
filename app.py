@@ -31,8 +31,9 @@ app = Flask(
 # =========================================================
 # Constants
 # =========================================================
-MODEL_PATH = "model_best.h5"
-LABELS_PATH = "labels.json"
+from asset_paths import resolve_assets
+from pathlib import Path
+MODEL_PATH, LABELS_PATH = resolve_assets(Path(__file__).resolve().parent)
 
 SEQUENCE_LENGTH = 90
 NUM_LANDMARKS = 21
@@ -274,4 +275,10 @@ def predict():
 # Main
 # =========================================================
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=False, threaded=True)
+    from isolated_server import install
+    import sys
+    install(sys.modules[__name__], lambda: mp_hands.Hands(
+        static_image_mode=False, max_num_hands=2, min_detection_confidence=0.5,
+        min_tracking_confidence=0.5))
+    app.run(host="127.0.0.1", port=5000, debug=False, threaded=True)
+
