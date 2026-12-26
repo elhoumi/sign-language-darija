@@ -4,7 +4,7 @@ A research prototype for recognizing individual signs from camera frames and dis
 
 ## How recognition works
 
-The Flask backend decodes a frame with OpenCV. MediaPipe locates up to two hands. Each hand contributes 21 points with three coordinates each. Missing hands are represented by zeros. The classifier receives 90 consecutive frames of 126 values and maps its highest-scoring class through labels.json. A score is not a guarantee of correctness. Facial expression and body posture are outside this feature representation.
+The Flask backend decodes a frame with OpenCV. MediaPipe locates up to two hands. Each hand contributes 21 points with three coordinates each. Missing hands are represented by zeros. The classifier receives 90 consecutive frames of 126 values and maps its highest-scoring class through the selected label map. A score is not a guarantee of correctness. Facial expression and body posture are outside this feature representation.
 
 ## Local setup
 
@@ -47,4 +47,10 @@ The tests use a stand-in handler and tracker. They check isolation, reset, input
 2. Verify installation on a clean machine and publish a consented demo with limitations.
 3. Evaluate on unseen signers with per-class results and unknown gestures. Invite Moroccan Sign Language users to review the vocabulary and interface.
 
-See CONTRIBUTING.md. No new license is granted by these notes.
+## License and data provenance
+
+The [MIT License](LICENSE) covers the project's original source code and documentation. The dataset, recordings, keypoint arrays, label files, evaluation data and model weights are excluded. No permission to reuse those assets is granted here. Contact the maintainer before using them. Third-party dependencies retain their own licenses.
+
+The author reports collecting the training samples personally. The current recorder (`model training/record_keypoints.py`) saves hand landmark sequences as NumPy arrays, with 21 landmarks per hand and three coordinates per landmark. This describes the recorder, not an audit of every historical file. Do not assume that landmark data is anonymous. Keep recordings and new samples out of public commits.
+
+See [contribution guidelines](CONTRIBUTING.md).
