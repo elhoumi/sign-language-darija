@@ -1,4 +1,5 @@
 import re
+from capture_window import collect
 import json
 import base64
 import logging
@@ -57,7 +58,7 @@ model = None
 
 try:
     logger.info("Loading model from %s ...", MODEL_PATH)
-    model = load_model(MODEL_PATH)
+    model = load_model(MODEL_PATH, compile=False)
     logger.info("Model loaded successfully. Input shape: %s", model.input_shape)
 except Exception as exc:
     logger.error("Failed to load model: %s", exc)
@@ -241,18 +242,21 @@ def predict():
         logger.error("Landmark extraction error: %s", exc)
         return jsonify({"error": f"Landmark extraction error: {exc}"}), 500
 
-    sequence_buffer.append(feature_vector)
-    buffer_size = len(sequence_buffer)
-    ready = buffer_size >= SEQUENCE_LENGTH
+    try:
+        buffer_size, batch = collect(sequence_buffer, feature_vector,
+                                     data.get("capture_ms"), np.zeros(TOTAL_FEATURES, dtype=np.float32))
+    except ValueError as exc:
+        return jsonify(error=str(exc)), 400
+    ready = batch is not None
 
     prediction_norm = None
     prediction_display = None
     confidence = 0.0
     all_probs = []
 
-    if ready:
+    if ready and np.any(batch):
         try:
-            predicted_index, confidence, all_probs = run_inference(list(sequence_buffer))
+            predicted_index, confidence, all_probs = run_inference(batch)
             if predicted_index is not None:
                 prediction_norm = labels_normalized.get(predicted_index, "")
                 prediction_display = labels_display.get(predicted_index, "")
@@ -281,4 +285,5 @@ if __name__ == "__main__":
         static_image_mode=False, max_num_hands=2, min_detection_confidence=0.5,
         min_tracking_confidence=0.5))
     app.run(host="127.0.0.1", port=5000, debug=False, threaded=True)
+
 

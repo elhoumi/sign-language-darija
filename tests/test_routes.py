@@ -16,7 +16,7 @@ class Routes(unittest.TestCase):
                 ['cv2','mediapipe','tensorflow','tensorflow.keras','tensorflow.keras.models']}
         with patch.dict(sys.modules, deps):
             spec.loader.exec_module(core)
-        core.extract_landmarks = lambda frame: ([0.0]*126, [])
+        core.extract_landmarks = lambda frame: ([0.1]*126, [])
         core.run_inference = lambda sequence: (0, 0.75, [0.75])
         client = install(core, MagicMock).test_client()
         self.assertEqual(client.get('/api/health').json['num_labels'],14)
@@ -27,3 +27,9 @@ class Routes(unittest.TestCase):
             self.assertEqual(res.json['ready'], i == 89)
         self.assertEqual(res.json['prediction_display'], core.labels_display[0])
         self.assertEqual(client.post('/api/predict',json={'reset':True}).json['buffer_size'],0)
+        core.extract_landmarks = lambda frame: ([0.0]*126, [])
+        for i in range(31):
+            res = client.post("/api/predict",json={"frame":frame,"capture_ms":i*100})
+        self.assertTrue(res.json["ready"])
+        self.assertIsNone(res.json["prediction_display"])
+

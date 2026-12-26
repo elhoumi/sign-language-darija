@@ -165,7 +165,7 @@ async function init() {
     const res = await fetch("/api/health");
     const data = await res.json();
 
-    if (res.ok && data.status === "ok") {
+    if (res.ok && data.status === "ok" && data.model_loaded && data.num_labels) {
       setStatus("Server OK", "ok");
       log(`Model loaded: ${data.model_loaded} | Labels: ${data.num_labels}`, "success");
     } else {
@@ -203,6 +203,7 @@ async function startCamera() {
     videoEl.srcObject = state.stream;
     await videoEl.play();
 
+    await resetBuffer();
     state.running = true;
 
     cameraMsg.classList.add("hidden");
@@ -271,13 +272,14 @@ function syncCanvasSize() {
 // ═══════════════════════════════════════════════
 // Sending frames
 // ═══════════════════════════════════════════════
-function scheduleSend() {
+function scheduleSend(latency=0) {
   if (!state.running) return;
 
   state.sendTimer = setTimeout(async () => {
+    const t0 = performance.now();
     await sendFrame();
-    scheduleSend();
-  }, getSendInterval());
+    if (state.running) scheduleSend(performance.now()-t0);
+  }, Math.max(0,getSendInterval()-latency));
 }
 
 async function sendFrame() {
@@ -291,6 +293,9 @@ async function sendFrame() {
     capCanvas.height = videoEl.videoHeight || 480;
 
     const capCtx = capCanvas.getContext("2d");
+    const capture_ms = performance.now();
+    capCtx.translate(capCanvas.width, 0);
+    capCtx.scale(-1, 1);
     capCtx.drawImage(videoEl, 0, 0, capCanvas.width, capCanvas.height);
 
     const dataUrl = capCanvas.toDataURL("image/jpeg", 0.7);
@@ -298,7 +303,7 @@ async function sendFrame() {
     const res = await fetch("/api/predict", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ frame: dataUrl })
+      body: JSON.stringify({ frame: dataUrl, capture_ms })
     });
 
     if (!res.ok) {
@@ -313,7 +318,7 @@ async function sendFrame() {
       return;
     }
 
-    handlePredictResponse(data);
+    if (state.running) handlePredictResponse(data);
   } catch (e) {
     log(`Network error: ${e.message}`, "error");
   } finally {
@@ -332,7 +337,15 @@ function handlePredictResponse(data) {
 
   state.landmarks = Array.isArray(data.landmarks) ? data.landmarks : [];
 
-  if (!data.ready || !data.prediction_display) return;
+  if (!data.ready) return;
+  if (!data.prediction_display || data.confidence < getThreshold()) {
+    state.smoothBuffer = [];
+    state.lastSpoken = null;
+    state.predDisplay = null;
+    btnSpeak.disabled = true;
+    updatePredictionUI(null, 0);
+    return;
+  }
 
   const smoothN = getSmoothing();
 
@@ -384,7 +397,7 @@ function handlePredictResponse(data) {
 
 function updatePredictionUI(label, confidence) {
   predictionWord.textContent = label || "—";
-  predictionArabic.textContent = "";
+  predictionArabic.textContent = ({"salam":"سلام","shukran":"شكراً","mzyan":"مزيان","alhamdoli lah":"الحمد لله","ana farhan":"أنا فرحان","ch7al f sa3a":"شحال فالساعة؟","fin sakn":"فين ساكن؟","fina blasa":"فينا بلاصة؟","khayb":"خايب","kidayre":"كيداير؟","mabrok 3lik":"مبروك عليك","sma7 liya":"سمح ليا","t3asabt":"تعصبت","zwiin":"زوين"})[label] || "";
 
   const pct = Math.round(confidence * 100);
   confidenceBadge.textContent = `${pct}%`;
@@ -408,7 +421,11 @@ function updatePredictionUI(label, confidence) {
 function playAudio(displayLabel) {
   if (!displayLabel) return;
 
-  const fileName = `${displayLabel}.m4a`;
+  const aliases = {
+    ayoub: {"ch7al f sa3a":"Ch7al f sa3a"},
+    zakariya: {"ch7al f sa3a":"Ch7al f Sa3a","alhamdoli lah":"alhmadoli lah","fina blasa":"fina blassa","kidayre":"kidayr","mabrok 3lik":"mabrouk 3lik","sma7 liya":"sma7 lia"}
+  };
+  const fileName = (aliases[state.speaker]?.[displayLabel] || displayLabel) + ".m4a";
   const encodedFileName = encodeURIComponent(fileName);
   const src = `/static/audio/${state.speaker}/${encodedFileName}`;
 
@@ -497,9 +514,9 @@ function drawLandmarks() {
     HAND_CONNECTIONS.forEach(([a, b]) => {
       if (!pts[a] || !pts[b]) return;
 
-      const x1 = (1 - pts[a].x) * W;
+      const x1 = pts[a].x * W;
       const y1 = pts[a].y * H;
-      const x2 = (1 - pts[b].x) * W;
+      const x2 = pts[b].x * W;
       const y2 = pts[b].y * H;
 
       ctx.beginPath();
@@ -509,7 +526,7 @@ function drawLandmarks() {
     });
 
     pts.forEach((pt, i) => {
-      const x = (1 - pt.x) * W;
+      const x = pt.x * W;
       const y = pt.y * H;
       const r = i === 0 ? 5 : 3;
 
@@ -523,7 +540,7 @@ function drawLandmarks() {
     });
 
     if (pts[0]) {
-      const labelX = (1 - pts[0].x) * W;
+      const labelX = pts[0].x * W;
       const labelY = pts[0].y * H;
 
       ctx.fillStyle = dotColor;
@@ -628,3 +645,4 @@ window.addEventListener("resize", syncCanvasSize);
 // Boot
 // ═══════════════════════════════════════════════
 init();
+
