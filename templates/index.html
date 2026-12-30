@@ -17,7 +17,7 @@
       <span class="brand-icon">🤟</span>
       <div>
         <h1 class="brand-title">Hand Sign Translator</h1>
-        <p class="brand-subtitle">Real-time Moroccan Sign Language Recognition</p>
+        <p class="brand-subtitle">14 isolated signs · Hold one sign per 3-second window</p>
       </div>
     </div>
 
@@ -138,19 +138,19 @@
         <!-- Smoothing -->
         <div class="setting-group">
           <div class="setting-row">
-            <label class="setting-label" for="smoothingSlider">Smoothing (frames)</label>
-            <span class="slider-value" id="smoothingVal">5</span>
+            <label class="setting-label" for="smoothingSlider">Smoothing (windows)</label>
+            <span class="slider-value" id="smoothingVal">1</span>
           </div>
-          <input type="range" id="smoothingSlider" min="1" max="20" value="5" class="slider" />
+          <input type="range" id="smoothingSlider" min="1" max="5" value="1" class="slider" />
         </div>
 
         <!-- Send interval -->
         <div class="setting-group">
           <div class="setting-row">
             <label class="setting-label" for="intervalSlider">Send Interval (ms)</label>
-            <span class="slider-value" id="intervalVal">150</span>
+            <span class="slider-value" id="intervalVal">34</span>
           </div>
-          <input type="range" id="intervalSlider" min="50" max="500" step="50" value="150" class="slider" />
+          <input type="range" id="intervalSlider" min="34" max="154" step="10" value="34" class="slider" />
         </div>
 
       </div>
