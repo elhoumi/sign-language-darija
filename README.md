@@ -2,6 +2,10 @@
 
 A research prototype for recognizing individual signs from camera frames and displaying Darija labels. The broader goal is to support communication through text and audio. Continuous translation, speech quality, recognition accuracy and real-world usability have not been validated. Do not rely on this prototype as an interpreter.
 
+## [Watch the 18-second demo](demo/Ichara-Demo.mp4)
+
+The replay shows three recorded hand landmark sequences and their predicted Darija words with audio. The samples come from this repository. They illustrate the class mapping and do not measure accuracy on new signers.
+
 ## How recognition works
 
 The Flask backend decodes a frame with OpenCV. MediaPipe locates up to two hands. Each hand contributes 21 points with three coordinates each. Missing hands are represented by zeros. The classifier receives 90 consecutive frames of 126 values and maps its highest-scoring class through the selected label map. A score is not a guarantee of correctness. Facial expression and body posture are outside this feature representation.
